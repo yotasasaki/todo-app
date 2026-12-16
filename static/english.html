@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- htmlの変数およびIDはkebab-caseで統一 -->
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ホーム - Todoアプリ</title>
+  <link rel="stylesheet" href="/static/english.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="side-brand" href="/">
+        <strong>Manage App</strong>
+        <span>Manageアプリ</span>
+      </a>
+      <nav class="nav-list" aria-label="Todoフィルター">
+        <a class="nav-item" data-filter="" href="/">
+          <span class="nav-icon">◷</span>
+          <span>todo アプリ</span>
+          
+        </a>
+        <a class="nav-item" data-filter="" href="/worklog" >
+          <span class="nav-icon">☷</span>
+          <span>WorkLog アプリ</span>
+          
+        </a>
+
+        <a class="nav-item active" data-filter="" href="/english">
+          <span class="nav-icon">✓</span>
+          <span>English アプリ</span>
+          
+        </a>
+      </nav>
+    </aside>
+
+
+    <main class="page-shell">
+        <h1>英会話アプリ</h1>
+
+        <textarea class="text-area"></textarea>
+        <button onclick="textSend()">送る</button>
+      
+
+
+    </main>
+  </div>
+  <script src="/static/english.js"></script>
+</body>
+
+</html>

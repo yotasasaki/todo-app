@@ -25,4 +25,6 @@ class CaseUpdate(BaseModel):
     
 class CaseCompleteUpdate(BaseModel):
     completed:bool    
-    
+
+class TextPost(BaseModel):
+    text:str

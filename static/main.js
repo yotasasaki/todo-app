@@ -28,11 +28,27 @@ async function CountTodos() {
 //各タスクをDBから取得して表示
 async function loadTodos(status, projectId) {
     const todosResponse = await fetch(status === "all" ? `/api/todos/` : `/api/todos/?status=${status}`);//ブラウザ(JavaScript)がサーバー(FastAPI)に /api/todos のデータをください、とHTTPリクエストを送る
+
+    if(!todosResponse.ok){
+        const errorTodosResponse=await todosResponse.json()
+        console.log(errorTodosResponse)
+        return;
+    }
     const todos = await todosResponse.json();//サーバーから返ってきたJSON形式のデータをJavaScriptで扱えるデータに変換する
 
     const projectsResponse = await fetch("/api/projects/");//ブラウザ(JavaScript)がサーバー(FastAPI)に /api/todos のデータをください、とHTTPリクエストを送る
+    if(!projectsResponse.ok){
+        const errorProjectsResponse=await projectsResponse.json()
+        console.log(errorProjectsResponse)
+        return;
+    }
     const projects = await projectsResponse.json();//サーバーから返ってきたJSON形式のデータをJavaScriptで扱えるデータに変換する
     const casesResponse = await fetch("/api/cases/");//ブラウザ(JavaScript)がサーバー(FastAPI)に /api/todos のデータをください、とHTTPリクエストを送る
+    if(!casesResponse.ok){
+        const errorCasesResponse=await casesResponse.json()
+        console.log(errorCasesResponse)
+        return;
+    }
     const cases = await casesResponse.json();//サーバーから返ってきたJSON形式のデータをJavaScriptで扱えるデータに変換する
 
 
@@ -210,6 +226,11 @@ async function loadTodos(status, projectId) {
 //プロジェクト切り替えのタブ生成
 async function createProjectTabs() {
     const projectsResponse = await fetch("/api/projects/");
+    if(!projectsResponse.ok){
+        const errorProjectsResponse=await projectsResponse.json()
+        console.log(errorProjectsResponse)
+        return;
+    }
     const projects = await projectsResponse.json();
     const tabs = document.querySelector(".project-switch")
     tabs.innerHTML = "";
@@ -272,6 +293,11 @@ async function caseCompleted(caseId){
             completed: true,
         })
     })
+    if(!response.ok){
+        const errorResponse=await response.json()
+        console.log(errorResponse)
+        return;
+    }
 
     await loadTodos(currentFilter, currentProjectId);
     
@@ -328,6 +354,11 @@ async function updateTodo(todoId) {
             due_date: dueDate
         })
     });
+    if(!response.ok){
+        const errorResponse=await response.json()
+        console.log(errorResponse)
+        return;
+    }
     loadTodos(currentFilter, currentProjectId);
 
 
@@ -349,6 +380,11 @@ async function checkDone(checkbox) {
             method: "PATCH"
 
         })
+        if(!response.ok){
+            const errorResponse=await response.json()
+            console.log(errorResponse)
+            return;
+        }
 
 
         await loadTodos(currentFilter, currentProjectId);
@@ -401,6 +437,11 @@ async function addCase(projectId) {
 
 
     })
+    if(!response.ok){
+        const errorResponse=await response.json()
+        console.log(errorResponse)
+        return;
+    }
     console.log(response)
     loadTodos(currentFilter, currentProjectId);
 
@@ -434,6 +475,11 @@ async function addTodo(caseId) {
 
 
     })
+    if(!response.ok){
+        const errorResponse=await response.json()
+        console.log(errorResponse)
+        return;
+    }
     console.log(response)
     loadTodos(currentFilter, currentProjectId);
 
@@ -449,6 +495,14 @@ async function getWeather(location, span) {
     const response = await fetch(`/api/get-weather/?location=${location}&span=${span}`, {
         method: "GET"
     });
+    console.log(response)
+
+    if(!response.ok){
+        const errorData=await response.json();
+        console.log(errorData.detail)
+        return;
+
+    }
     const weather = await response.json();
     const weatherIcons = {
         0: ["☀️", "快晴"],

@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- htmlの変数およびIDはkebab-caseで統一 -->
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ホーム - Todoアプリ</title>
+  <link rel="stylesheet" href="/static/worklog.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="side-brand" href="/">
+        <strong>Manage App</strong>
+        <span>Manageアプリ</span>
+      </a>
+      <nav class="nav-list" aria-label="Todoフィルター">
+        <a class="nav-item" data-filter="" href="/">
+          <span class="nav-icon">◷</span>
+          <span>todo アプリ</span>
+          
+        </a>
+        <a class="nav-item active" data-filter="" href="/worklog" >
+          <span class="nav-icon">☷</span>
+          <span>WorkLog アプリ</span>
+          
+        </a>
+
+        <a class="nav-item" data-filter="" href="/english">
+          <span class="nav-icon">✓</span>
+          <span>English アプリ</span>
+          
+        </a>
+      </nav>
+    </aside>
+
+
+    <main class="page-shell">
+        <h1>勤務実績アプリ</h1>
+        <select id="year">
+          <option value="2026">2026</option>
+          <option value="2027">2027</option>
+        </select>
+
+        <select id="month">
+          <option value="11">11</option>
+          <option value="12">12</option>
+        </select>
+
+        <button onclick="worklogGet()">実行</button>
+        
+        <div id="worklog-list1"></div>
+        <div id="worklog-list2"></div>
+
+
+
+        
+
+        
+      
+
+
+    </main>
+  </div>
+  <script src="/static/worklog.js"></script>
+</body>
+
+</html>
