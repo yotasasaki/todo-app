@@ -3,7 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 
-BASE_DIR = Path(__file__).resolve().parent#これは"C:\Users\sasak\Desktop\my_python\Todo"アプリを返す。どこの環境に入れても成り立つようにこれをいれている。
+BASE_DIR = Path(__file__).resolve().parent.parent#これは"C:\Users\sasak\Desktop\my_python\Todo"アプリを返す。どこの環境に入れても成り立つようにこれをいれている。
 load_dotenv(BASE_DIR / ".env")#envを使うためのライブラリ
 
 

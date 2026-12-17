@@ -1,6 +1,6 @@
 from sqlalchemy import create_engine
 from collections.abc import Generator
-from config import settings
+from .config import settings
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 #DBとの接続口を作成
