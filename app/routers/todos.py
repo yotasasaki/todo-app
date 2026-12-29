@@ -11,13 +11,13 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError,OperationalError,SQLAlchemyError
 from ..schemas import TodoCreate,CaseCreate,CaseUpdate,CaseCompleteUpdate,TextPost
 import requests
-from datetime import datetime
+from datetime import datetime,date
 
 router = APIRouter()
 
 
 
-# 03 Todo関連API
+# Todo関連API
 # 指定されたステータスに応じてTodoを取得し、JSON形式で返す
 @router.get("/api/todos")#1
 def get_todos(status: str | None = None,db:Session=Depends(get_db)):#dbという名前のセッション作成
@@ -51,10 +51,17 @@ def get_todos(status: str | None = None,db:Session=Depends(get_db)):#dbという
         for todo in todos]
     except SQLAlchemyError as e:
         raise HTTPException(status_code=500,detail="Database Error")
-        
-        
-    
 
+#本日納期または納期オーバーのタスク取得
+@router.get("/api/todos/due")
+def get_due_todos(db:Session=Depends(get_db)):
+    query=db.query(Todo).filter((Todo.due_date<=date.today())&(Todo.completed==False))
+    due_todos=query.all()
+    print("due date")
+    print(due_todos)
+    return due_todos
+
+        
 @router.get("/api/todos/{todo_id}")#2
 def get_todo(todo_id:int,db:Session=Depends(get_db)):
     try:
@@ -66,7 +73,6 @@ def get_todo(todo_id:int,db:Session=Depends(get_db)):
     except SQLAlchemyError as e:
         raise HTTPException(status_code=500,detail="Database Error")
     
-
 # リクエストで受け取ったデータをもとに、新しいTodoを登録する
 #jsで値を受け取る、それをTodoCreateというデータ設計図で、todo_newという名前で扱う。
 @router.post("/api/todos")#3
@@ -133,8 +139,7 @@ def delete_todo(todo_id:int,db:Session=Depends(get_db)):
         raise HTTPException(status_code=500,detail="Database Error")
 
 
-
-# 04 件数取得API
+# 件数取得API
 # Todoの総数・完了数・未完了数を取得して返す
 @router.get("/api/count/") 
 def get_count(db:Session=Depends(get_db)):
@@ -151,3 +156,7 @@ def get_count(db:Session=Depends(get_db)):
         }
     except SQLAlchemyError as e:
         raise HTTPException(status_code=500,detail="Database Error")
+    
+    
+
+    

@@ -208,7 +208,7 @@ p {
 }
 
 .card {
-    height: 100%;
+    
     min-width: 0;
     padding: 28px;
     border: 1px solid var(--color-border);
@@ -561,6 +561,34 @@ p {
 }
 
 /* ==================================================
+   . 本日または本日以前が納期のタスク
+================================================== */
+
+#due-date-task{
+    background: #fff;
+    border-radius: 12px;
+    display:flex;
+    flex-direction:column;
+    gap: 12px;
+}
+
+.due-date-eachtask {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 12px 14px;
+    border: 1px solid #edf0f5;
+    border-radius: 9px;
+    background: #fff;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+
+
+
+/* ==================================================
    7. Todo state filter
 ================================================== */
 .item-state-switch {
@@ -821,7 +849,6 @@ p {
 .todo-item.completed span {
     text-decoration: line-through;
 }
-
 
 /* ==================================================
    10. Todo edit form
@@ -1411,34 +1438,27 @@ p {
         justify-content: flex-end;
     }
 
-    .edit-item {
-        padding: 12px;
+    .edit-iteroject-group section[class^="add-todo-"]:not([hidden]) {
+        grid-template-columns:
+            minmax(200px, 1fr)
+            100px
+            160px;
+    }
+
+    .project-group section[class^="add-todo-"] button {
+        width: auto;
     }
 }
 
-/* ==================================================
-   15. Responsive: large displays
-================================================== */
-@media (min-width: 1600px) {
-    .page-shell {
-        padding: 32px 48px;
+@media (max-width: 900px) {
+    .project-group section[class^="add-todo-"]:not([hidden]) {
+        grid-template-columns: 1fr;
     }
 
-    .todo-item {
-        padding-right: 22px;
-        padding-left: 22px;
-        gap: 18px;
-    }
-
-    .todo-title {
-        font-size: 16px;
-    }
-
-    .todo-item button {
-        min-height: 36px;
+    .project-group section[class^="add-todo-"] button {
+        width: 100%;
     }
 }
-
 
 /* ==================================================
    タスク追加フォームのレイアウト修正
@@ -1545,7 +1565,6 @@ p {
     }
 }
 
-
 /* ==================================================
    Project Tabs
 ================================================== */
@@ -1612,7 +1631,6 @@ p {
         font-size: 13px;
     }
 }
-
 
 /* Case header */
 .case-top {
@@ -1717,4 +1735,3 @@ p {
 .case-action-delete:hover {
     background: #fef2f2;
 }
-

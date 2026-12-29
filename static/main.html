@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ホーム - Todoアプリ</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/css/style.css">
 </head>
 
 <body>
@@ -39,33 +39,7 @@
 
     <main class="page-shell">
       <div class="top-content">
-        <!--
-        <section class="card add-card">
-          <h2>新しいタスクを追加</h2>
-          <form class="add-form" id="todo-form">
-            <input id="todo-title" class="todo-input" type="text" placeholder="やることを入力してください..." autocomplete="off">
-            <div class="form-bottom">
-              <select id="todo-priority">
-                <option value="low">低</option>
-                <option value="medium" selected>中</option>
-                <option value="high">高</option>
-              </select>
-              <select id="todo-category">
-                <option value="MMC-水島" selected>MMC-水島</option>
-                <option value="MMC-岡崎">MMC-岡崎</option>
-                <option value="MMC-MMTH">MMC-MMTH</option>
-                <option value="MMC-MMKI">MMC-MMKI</option>
-                <option value="MMC-MMM">MMC-MMM</option>
-                <option value="ISUZU-US">ISUZU-US</option>
-                <option value="ISUZU-藤沢">ISUZU-藤沢</option>
-                <option value="その他">その他</option>
-              </select>
-              <input id="todo-date" class="date-input" type="date">
-              <button class="add-button" type="submit"><span>＋</span>追加</button>
-            </div>
-          </form>
-        </section>
-        -->
+        
 
         <section class="card weather-card">
           <h2>今日の天気</h2>
@@ -99,14 +73,22 @@
           </div>
 
 
-
-
           <div class="weather-hourly-card"></div>
           <div class="weather-weekly-card" hidden></div>
 
 
         </section>
 
+      </div>
+
+      <div id="due-date-task" class="card">
+        <h2>今日までの納期タスク</h2>
+        <template id="due-date-task-template">
+          <div class="due-date-eachtask">
+            <input type="checkbox" class="due-date-task-checkbox" onchange="checkDone(this)">
+            <span class="due-date-task-title"></span>
+          </div>
+        </template>
       </div>
 
       <!--フィルター切り替えのためのボタンをここに配置 -->
@@ -132,55 +114,15 @@
       <!--プロジェクト切り替えタブ -->
         <div class="project-switch"></div>
 
-
-
+      <!--todoすべてを入れる箱 -->
         <div id="project-list"></div>
 
       
 
 
-        <!-- JS/FastAPIからデータを入れるためのコンテナ -->
-        <div id="todo-list"></div>
-        <!--
-        <div class="category-section-mizushima">
-          <h2>MMC-水島</h2>
-          <div id="mmc-mizushima-list"></div>
-        </div>
-        <div class="category-section-okazaki">
-          <h2>MMC-岡崎</h2>
-          <div id="mmc-okazaki-list"></div>
-        </div>
-        <div class="category-section-mmth">
-          <h2>MMC-MMTH</h2>
-          <div id="mmc-mmth-list"></div>
-        </div>
-        <div class="category-section-mmki">
-          <h2>MMC-MMKI</h2>
-          <div id="mmc-mmki-list"></div>
-        </div>
-        <div class="category-section-mmm">
-          <h2>MMC-MMM</h2>
-          <div id="mmc-mmm-list"></div>
-        </div>
-        <div class="category-section-isuzu-us">
-          <h2>ISUZU-US</h2>
-          <div id="isuzu-us-list"></div>
-        </div>
-        <div class="category-section-isuzu-fujisawa">
-          <h2>ISUZU-藤沢</h2>
-          <div id="isuzu-fujisawa-list"></div>
-        </div>
-        <div class="category-section-others">
-          <h2>その他</h2>
-          <div id="others-list"></div>
-        </div>
-
-        -->
-
-
     </main>
   </div>
-  <script src="/static/main.js"></script>
+  <script src="/static/js/main.js"></script>
 </body>
 
 </html>
